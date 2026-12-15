@@ -124,6 +124,15 @@
 <body class="home-banner">
 
   <!-- ======= HEADER ======= -->
+  <!-- ======= NEW YEAR SALE STRIP (js/sale.js isey khud hata deta hai jab sale khatam ho) ======= -->
+  <div class="sale-strip" role="region" aria-label="New Year sale">
+    <span class="sale-strip__tag">New Year</span>
+    <span class="sale-strip__msg"><strong>Special New Year Prices</strong> on genuine EcoFlow</span>
+    <span class="sale-strip__days"></span>
+    <a class="sale-strip__cta" href="tel:+923132492881">Call 0313-2492881</a>
+    <button class="sale-strip__close" type="button" aria-label="Dismiss sale banner">&times;</button>
+  </div>
+
   <header class="header">
     <div class="header-inner">
       <a href="index.html" class="logo">
@@ -154,6 +163,21 @@
     <div class="eco-banner__track">
 
       <!-- Slide 1: home backup -->
+      <!-- New Year sale slide — hidden rehti hai; js/sale.js sale ke dauran dikhata hai, baad mein DOM se hata deta hai -->
+      <div class="eco-slide eco-slide--newyear" hidden>
+        <div class="container eco-slide__inner">
+          <div class="eco-slide__content">
+            <span class="eco-slide__kicker"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 11-13h-7l1-7z"/></svg>New Year at Faheem Electronics</span>
+            <h2 class="eco-slide__title">Special New Year <span>Prices</span></h2>
+            <p class="eco-slide__desc">Genuine EcoFlow power stations at our best prices of the year &mdash; authorized dealer, local warranty, delivery across Pakistan. Call us for today&rsquo;s price.</p>
+          </div>
+          <div class="eco-slide__visual">
+            <img class="eco-slide__img eco-slide__img--a" src="images/products/ecoflow-delta-3-max.webp" alt="EcoFlow DELTA 3 Max at New Year prices" width="900" height="900" loading="lazy">
+            <img class="eco-slide__img eco-slide__img--b" src="images/products/ecoflow-river-3-portable-power-station.webp" alt="EcoFlow RIVER 3" width="900" height="900" loading="lazy">
+          </div>
+        </div>
+      </div>
+
       <div class="eco-slide eco-slide--home is-active">
         <div class="container eco-slide__inner">
           <div class="eco-slide__content">
@@ -419,6 +443,7 @@
     </div>
   </footer>
 
+  <script src="js/sale.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

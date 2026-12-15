@@ -23,6 +23,7 @@
   --font-body: "Manrope", "Segoe UI", sans-serif;
   --maxw: 1180px;
   --header-h: 76px;
+  --sale-h: 0px;
 }
 
 * {
@@ -175,7 +176,7 @@ h1, h2, h3, h4 {
 
 .header {
   position: fixed;
-  top: 0;
+  top: var(--sale-h);
   left: 0;
   right: 0;
   z-index: 100;
@@ -429,7 +430,7 @@ h1, h2, h3, h4 {
   min-width: 100%;
   display: flex;
   align-items: center;
-  padding: calc(var(--header-h) + 56px) 0 84px;
+  padding: calc(var(--header-h) + var(--sale-h) + 56px) 0 84px;
   min-height: 600px;
   --glow: 66, 133, 244;
   background:
@@ -920,7 +921,7 @@ h1, h2, h3, h4 {
 /* ---------- page hero (inner pages) ---------- */
 
 .page-hero {
-  padding: calc(var(--header-h) + 60px) 0 56px;
+  padding: calc(var(--header-h) + var(--sale-h) + 60px) 0 56px;
   border-bottom: 1px solid var(--border);
   background:
     radial-gradient(700px 320px at 70% 0%, rgba(240, 90, 39, 0.08), transparent 60%),
@@ -1621,7 +1622,7 @@ h1, h2, h3, h4 {
 
 .calc-total-bar {
   position: sticky;
-  top: calc(var(--header-h) + 14px);
+  top: calc(var(--header-h) + var(--sale-h) + 14px);
   z-index: 50;
   margin-bottom: 22px;
 }
@@ -2015,7 +2016,7 @@ h1, h2, h3, h4 {
 
   .nav {
     position: fixed;
-    top: var(--header-h);
+    top: calc(var(--header-h) + var(--sale-h));
     left: 0;
     right: 0;
     flex-direction: column;
@@ -2027,7 +2028,7 @@ h1, h2, h3, h4 {
     padding: 18px 5%;
     transform: translateY(-140%);
     transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.3, 1);
-    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100vh - var(--header-h) - var(--sale-h));
     overflow-y: auto;
   }
 
@@ -2100,7 +2101,7 @@ h1, h2, h3, h4 {
   }
 
   .page-hero {
-    padding-top: calc(var(--header-h) + 40px);
+    padding-top: calc(var(--header-h) + var(--sale-h) + 40px);
   }
 
   .section {
@@ -2146,7 +2147,7 @@ h1, h2, h3, h4 {
   }
 
   .eco-slide {
-    padding-top: calc(var(--header-h) + 36px);
+    padding-top: calc(var(--header-h) + var(--sale-h) + 36px);
     padding-bottom: 72px;
   }
 
@@ -2249,3 +2250,98 @@ h1, h2, h3, h4 {
     transform: none;
   }
 }
+
+/* ---------- new year sale strip ---------- */
+
+html.sale-on {
+  --sale-h: 42px;
+}
+
+.sale-strip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  height: var(--sale-h);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 46px 0 16px;
+  background: linear-gradient(90deg, #1a1d21 0%, #2a2118 45%, var(--accent-2) 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+html.sale-on .sale-strip {
+  display: flex;
+}
+
+.sale-strip__tag {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sale-strip__msg { font-weight: 600; white-space: nowrap; }
+.sale-strip__msg strong { color: #ffd9c8; }
+
+.sale-strip__days {
+  color: #ffd9c8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sale-strip__cta {
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+}
+.sale-strip__cta:hover { border-bottom-color: #ffffff; }
+
+.sale-strip__close {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sale-strip__close:hover { background: rgba(255, 255, 255, 0.28); }
+
+@media (max-width: 760px) {
+  html.sale-on { --sale-h: 54px; }
+  .sale-strip {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12.5px;
+    padding: 0 42px 0 14px;
+    text-align: center;
+  }
+  .sale-strip__tag,
+  .sale-strip__days { display: none; }
+  .sale-strip__msg,
+  .sale-strip__cta { white-space: normal; line-height: 1.25; }
+}
+
+/* sale slide */
+.eco-slide--newyear .eco-slide__kicker { color: #ffd9c8; }
+.eco-slide--newyear .eco-slide__title span { color: var(--accent); }
