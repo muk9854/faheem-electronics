@@ -2358,3 +2358,136 @@ html.sale-on .sale-strip {
 @media (max-width: 980px) {
   .eco-slide--newyear .eco-slide__img--lineup { max-width: 100%; max-height: 240px; }
 }
+
+/* ---------- products dropdown + category cards ---------- */
+
+.nav-drop { position: relative; display: inline-flex; align-items: center; }
+
+.nav-drop > a { display: inline-flex; align-items: center; gap: 5px; }
+
+.nav-drop__chev {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s;
+}
+.nav-drop:hover .nav-drop__chev,
+.nav-drop:focus-within .nav-drop__chev { transform: rotate(180deg); }
+
+.nav-drop__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 182px;
+  display: flex;
+  flex-direction: column;
+  padding: 7px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(16, 24, 40, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  z-index: 110;
+}
+.nav-drop:hover .nav-drop__menu,
+.nav-drop:focus-within .nav-drop__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-drop__menu a { padding: 10px 13px; border-radius: 9px; font-size: 14.5px; }
+.nav-drop__menu a::after { display: none; }
+.nav-drop__menu a:hover { background: var(--accent-soft); color: var(--accent); }
+
+/* category cards */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.cat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: 0 20px 44px rgba(16, 24, 40, 0.12);
+}
+
+.cat-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  min-height: 168px;
+  background: linear-gradient(140deg, #11182b, #1d2435);
+}
+.cat-card__media--blank { background: linear-gradient(140deg, #f6f8fa, #eef1f4); }
+
+.cat-card__mark {
+  font-family: var(--font-display);
+  font-size: 54px;
+  font-weight: 800;
+  color: var(--accent);
+  opacity: 0.32;
+  line-height: 1;
+}
+
+.cat-card__body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+.cat-card__body h3 { font-size: 21px; margin: 7px 0 8px; }
+.cat-card__body h3 a { color: inherit; text-decoration: none; }
+.cat-card__body h3 a:hover { color: var(--accent); }
+.cat-card__body p { color: var(--muted); font-size: 14.5px; margin: 0; }
+
+.cat-card__meta {
+  display: block;
+  margin: 14px 0 18px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.cat-card__body .p-cta { margin-top: auto; }
+
+@media (max-width: 980px) {
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 820px) {
+  /* mobile par hover nahi hota — submenu hamesha khula, bas andar ko */
+  .nav-drop { display: flex; flex-direction: column; align-items: stretch; }
+  .nav-drop__chev { display: none; }
+  .nav-drop__menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    min-width: 0;
+    padding: 2px 0 6px 14px;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    border-left: 2px solid var(--border);
+    margin: 2px 0 2px 16px;
+  }
+  .nav-drop__menu a { padding: 11px 14px; font-size: 14px; }
+}
+
+@media (max-width: 620px) {
+  .cat-grid { grid-template-columns: 1fr; }
+}
