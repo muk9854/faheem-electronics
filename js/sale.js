@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var SALE_END = "2027-01-31";          // aakhri din (shamil)
+  var SALE_END = "2027-01-15";          // aakhri din (shamil)
   var STORE_KEY = "fe-sale-dismissed-ny27";
 
   var endsAt = new Date(SALE_END + "T23:59:59");
