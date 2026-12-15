@@ -2345,3 +2345,16 @@ html.sale-on .sale-strip {
 /* sale slide */
 .eco-slide--newyear .eco-slide__kicker { color: #ffd9c8; }
 .eco-slide--newyear .eco-slide__title span { color: var(--accent); }
+
+.eco-slide--newyear .eco-slide__img--lineup {
+  width: 100%;
+  height: auto;
+  max-width: 640px;
+  max-height: 340px;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 46px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 980px) {
+  .eco-slide--newyear .eco-slide__img--lineup { max-width: 100%; max-height: 240px; }
+}
