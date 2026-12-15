@@ -2403,9 +2403,25 @@ html.sale-on .sale-strip {
   transform: translateY(0);
 }
 
-.nav-drop__menu a { padding: 10px 13px; border-radius: 9px; font-size: 14.5px; }
+/* Panel hamesha safed hai, is liye uske links hamesha gehre —
+   warna homepage par header safed links deta hai aur wo safed par safed ho jate hain. */
+.nav .nav-drop__menu a,
+.home-banner .header:not(.scrolled) .nav .nav-drop__menu a {
+  padding: 10px 13px;
+  border-radius: 9px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+}
 .nav-drop__menu a::after { display: none; }
-.nav-drop__menu a:hover { background: var(--accent-soft); color: var(--accent); }
+.nav .nav-drop__menu a:hover,
+.nav .nav-drop__menu a:focus-visible,
+.home-banner .header:not(.scrolled) .nav .nav-drop__menu a:hover,
+.home-banner .header:not(.scrolled) .nav .nav-drop__menu a:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
 
 /* category cards */
 .cat-grid {
@@ -2485,7 +2501,12 @@ html.sale-on .sale-strip {
     border-left: 2px solid var(--border);
     margin: 2px 0 2px 16px;
   }
-  .nav-drop__menu a { padding: 11px 14px; font-size: 14px; }
+  .nav-drop__menu a,
+  .home-banner .header:not(.scrolled) .nav .nav-drop__menu a {
+    padding: 11px 14px;
+    font-size: 14px;
+    color: var(--muted);
+  }
 }
 
 @media (max-width: 620px) {
